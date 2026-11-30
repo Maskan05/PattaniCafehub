@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183d32">
+  <meta name="description" content="Pattani Cafe Hub — ค้นพบคาเฟ่ ร้านกาแฟ และพื้นที่พักผ่อนในจังหวัดปัตตานี">
+  <meta property="og:title" content="Pattani Cafe Hub">
+  <meta property="og:description" content="Find your little coffee moment in Pattani.">
+  <title>Pattani Cafe Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topline"><span class="pulse"></span> YOUR LOCAL GUIDE TO PATTANI <span>รวมคาเฟ่น่าแวะในปัตตานี</span></div>
+  <header class="header">
+    <a class="brand" href="#home" aria-label="Pattani Cafe Hub home">
+      <span class="brand-icon">pc<span>.</span></span>
+      <span><b>PATTANI CAFE HUB</b><small>Find your little coffee moment.</small></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="เมนูหลัก">
+      <a href="#explore">ค้นหาร้าน</a><a href="#collections">หมวดหมู่</a><a href="#about">เกี่ยวกับเรา</a>
+    </nav>
+    <div class="header-tools">
+      <button class="round-btn" id="themeToggle" aria-label="เปลี่ยนธีม" title="เปลี่ยนธีม">☾</button>
+      <button class="saved-btn" id="showFavorites" aria-label="แสดงร้านที่บันทึก">♡ <span>ร้านที่บันทึก</span></button>
+      <button class="round-btn mobile-menu" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> PATTANI, THAILAND</div>
+        <h1>Good coffee.<br><em>Good places.</em><br>Good days.</h1>
+        <p>พื้นที่เล็ก ๆ สำหรับค้นพบคาเฟ่ดี ๆ ในปัตตานี<br>ไม่ว่าจะนั่งทำงาน นัดเพื่อน หรือใช้เวลากับตัวเอง</p>
+        <a class="button button-primary" href="#explore">ค้นพบคาเฟ่ <span>↗</span></a>
+        <div class="hero-footnote">CURATED LOCAL SPOTS · MADE FOR YOU</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-img hero-img-main"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1100&q=85" alt="บาริสต้ากำลังชงกาแฟ" fetchpriority="high"></div>
+        <div class="hero-img hero-img-small"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=85" alt="กาแฟและขนมบนโต๊ะ"></div>
+        <div class="stamp"><small>LOCAL</small><b>CAFE<br>GUIDE</b><small>EST. PATTANI</small></div>
+        <div class="art-caption">A little corner<br>for coffee lovers.</div>
+      </div>
+      <div class="hero-bottom"><span>01 / EXPLORE</span><span>SCROLL TO DISCOVER ↓</span><span>PATTANI, THAILAND</span></div>
+    </section>
+
+    <section class="intro" id="collections">
+      <div><span class="kicker">TAKE A BREAK, FIND YOUR PLACE</span><h2>วันนี้อยากไปคาเฟ่<br><em>แบบไหนดี?</em></h2></div>
+      <div class="categories" role="group" aria-label="เลือกหมวดหมู่">
+        <button class="category active" data-category="ทั้งหมด">✳ ทั้งหมด</button>
+        <button class="category" data-category="กาแฟ">☕ Coffee</button>
+        <button class="category" data-category="เบเกอรี่">🥐 Bakery</button>
+        <button class="category" data-category="บรรยากาศดี">🌿 Chill & Relax</button>
+        <button class="category" data-category="ถ่ายรูป">📷 Photo spot</button>
+      </div>
+    </section>
+
+    <section class="explore section-wrap" id="explore">
+      <div class="section-heading">
+        <div><span class="kicker">THE PATTANI CAFE LIST</span><h2>Explore <em>cafés.</em></h2><p>เลือกร้านที่ใช่ แล้วออกไปใช้เวลาดี ๆ กัน</p></div>
+        <button class="button button-outline" id="addCafeOpen">＋ แนะนำร้าน</button>
+      </div>
+      <div class="toolbar">
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="ค้นหาชื่อร้าน ย่าน หรือเมนู..." autocomplete="off" aria-label="ค้นหาร้านคาเฟ่"><kbd>Ctrl K</kbd></label>
+        <select id="districtFilter" aria-label="กรองตามพื้นที่"><option value="">ทุกพื้นที่</option><option>สะบารัง</option><option>อาเนาะรู</option><option>จะบังติกอ</option><option>รูสะมิแล</option><option>บานา</option></select>
+        <select id="sortFilter" aria-label="เรียงลำดับ"><option value="recommended">แนะนำ</option><option value="name">ชื่อร้าน A–Z</option></select>
+      </div>
+      <div class="result-line"><span id="resultCount" aria-live="polite">กำลังโหลด...</span><button class="link-button" id="clearFilters">ล้างตัวกรอง ↗</button></div>
+      <div class="cafe-grid" id="cafeGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div>☕</div><h3>ยังไม่เจอร้านที่ค้นหา</h3><p>ลองเปลี่ยนคำค้นหาหรือตัวกรองดูนะ</p><button class="button button-outline" id="emptyReset">แสดงร้านทั้งหมด</button></div>
+      <p class="data-note">* ข้อมูลร้านและภาพประกอบเป็นข้อมูลตั้งต้นสำหรับเดโม</p>
+    </section>
+
+    <section class="feature">
+      <div class="feature-photo"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85" alt="บรรยากาศภายในคาเฟ่" loading="lazy"></div>
+      <div class="feature-copy"><span class="kicker">YOUR NEXT COFFEE STOP</span><h2>Make time for<br><em>something good.</em></h2><p>บางครั้งวันดี ๆ ก็เริ่มจากกาแฟแก้วโปรด และสถานที่ที่ทำให้เราอยากใช้เวลาอยู่นานขึ้น</p><a href="#explore" class="underlink">Find your café ↗</a></div>
+    </section>
+
+    <section class="about" id="about">
+      <div><span class="kicker">GROW OUR LOCAL COMMUNITY</span><h2>มีคาเฟ่ดี ๆ<br>อยากบอกต่อไหม?</h2><p>ช่วยกันเพิ่มร้านโปรดของคุณ ให้คนอื่นได้ค้นพบคาเฟ่ดี ๆ ในปัตตานีไปด้วยกัน</p></div>
+      <button class="button button-light" id="addCafeOpen2">แนะนำร้านคาเฟ่ <span>＋</span></button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#home"><span class="brand-icon">pc<span>.</span></span><span><b>PATTANI CAFE HUB</b><small>Find your little coffee moment.</small></span></a>
+    <p>Made with ☕ in Pattani, Thailand.</p><span>© <span id="year"></span> PATTANI CAFE HUB</span>
+  </footer>
+
+  <div class="backdrop" id="detailModal" hidden>
+    <section class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="close" data-close aria-label="ปิดหน้าต่าง">×</button><div id="detailContent"></div>
+    </section>
+  </div>
+  <div class="backdrop" id="addModal" hidden>
+    <section class="modal add-modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+      <button class="close" data-close aria-label="ปิดหน้าต่าง">×</button>
+      <span class="kicker">SHARE A LOCAL GEM</span><h2 id="addTitle">เพิ่มร้านคาเฟ่</h2><p class="modal-lead">กรอกข้อมูลร้านที่อยากแนะนำให้เพื่อน ๆ รู้จัก</p>
+      <form id="addCafeForm">
+        <label>ชื่อร้าน <input name="name" required maxlength="70" placeholder="เช่น My Favorite Cafe"></label>
+        <div class="form-row">
+          <label>ย่าน / พื้นที่ <select name="district" required><option value="">เลือกพื้นที่</option><option>สะบารัง</option><option>อาเนาะรู</option><option>จะบังติกอ</option><option>รูสะมิแล</option><option>บานา</option><option>อื่น ๆ</option></select></label>
+          <label>หมวดหมู่ <select name="category"><option>กาแฟ</option><option>เบเกอรี่</option><option>บรรยากาศดี</option><option>ถ่ายรูป</option></select></label>
+        </div>
+        <label>ที่อยู่ / จุดสังเกต <input name="address" maxlength="160" placeholder="ถนนหรือจุดสังเกต"></label>
+        <label>ลิงก์รูปภาพ <input name="image" type="url" placeholder="https://..."></label>
+        <label>ลิงก์ Google Maps (ถ้ามี) <input name="mapUrl" type="url" placeholder="https://maps.google.com/..."></label>
+        <label>รายละเอียดเพิ่มเติม <textarea name="description" rows="3" maxlength="300" placeholder="บรรยากาศ เมนูแนะนำ หรือเหตุผลที่อยากบอกต่อ"></textarea></label>
+        <button class="button button-primary form-submit" type="submit">บันทึกร้านคาเฟ่ ↗</button>
+        <small class="form-hint">ข้อมูลที่เพิ่มจะถูกเก็บในเบราว์เซอร์เครื่องนี้ด้วย Local Storage</small>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
