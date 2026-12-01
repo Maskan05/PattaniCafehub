@@ -28,12 +28,16 @@ function escapeHTML(value="") {
   return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
 function allCafes(){ return [...cafes, ...userCafes]; }
+function isHttpUrl(value){
+  try { const u = new URL(value); return u.protocol === "http:" || u.protocol === "https:"; } catch { return false; }
+}
 function mapLink(c){
-  return c.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.mapQuery || `${c.name} Pattani Thailand`)}`;
+  if (c.mapUrl && isHttpUrl(c.mapUrl)) return c.mapUrl;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.mapQuery || `${c.name} Pattani Thailand`)}`;
 }
 function imageMarkup(c, cls=""){
   const fallback = "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80";
-  return `<img class="${cls}" src="${escapeHTML(c.image || fallback)}" alt="${escapeHTML(c.name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'">`;
+  return `<img class="${cls}" src="${escapeHTML(isHttpUrl(c.image) ? c.image : fallback)}" alt="${escapeHTML(c.name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'">`;
 }
 function filteredCafes(){
   const q = search.value.trim().toLocaleLowerCase();
@@ -147,7 +151,7 @@ function init(){
   $("#menuToggle").onclick=()=>{const open=$("#mainNav").classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open));};
   $("#mainNav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));
   document.addEventListener("click",e=>{
-    const fav=e.target.closest("[data-fav]"); if(fav){e.stopPropagation();toggleFavorite(Number(fav.dataset.fav));return;}
+    const fav=e.target.closest("[data-fav]"); if(fav){e.stopPropagation();const cafe=allCafes().find(c=>String(c.id)===fav.dataset.fav);if(cafe)toggleFavorite(cafe.id);return;}
     const card=e.target.closest("[data-card]");if(card)renderDetail(card.dataset.card);
     if(e.target.matches("[data-close]"))closeModal(e.target.closest(".backdrop"));
     if(e.target.classList.contains("backdrop"))closeModal(e.target);
